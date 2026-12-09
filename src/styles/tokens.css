@@ -1,0 +1,48 @@
+:root {
+  /* Color Palette — Neo-Modern Obsidian, Warm Ivory & Electric Lime */
+  --bg-primary: #0b0b0d;
+  --bg-elevated: #131317;
+  --bg-card: #16161b;
+  --bg-ivory: #f2efe9;
+  --bg-ivory-soft: #e7e2d9;
+
+  --text-primary: #f2efe9;
+  --text-secondary: #c5c0b7;
+  --text-muted: #9a958d;
+  --text-on-ivory: #111114;
+  --text-on-ivory-muted: #4f4c46;
+
+  --accent: #c8ff29;
+  --accent-hover: #d7ff61;
+  --accent-ink: #0b0b0d;
+
+  --border-dark: rgba(242, 239, 233, 0.12);
+  --border-dark-strong: rgba(242, 239, 233, 0.26);
+  --border-ivory: rgba(17, 17, 20, 0.14);
+  --border-ivory-strong: rgba(17, 17, 20, 0.3);
+
+  /* Typography */
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: clamp(1.0625rem, 1.35vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.8vw, 1.625rem);
+  --text-h2: clamp(2rem, 4.2vw, 3.625rem);
+  --text-h1: clamp(2.65rem, 6.2vw, 5.5rem);
+
+  /* Layout & Rhythm */
+  --container-max: 1280px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-py: clamp(4.5rem, 8.5vw, 8.5rem);
+  --header-h: 76px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}

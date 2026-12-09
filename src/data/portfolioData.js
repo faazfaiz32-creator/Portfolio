@@ -1,0 +1,297 @@
+/**
+ * Single Source of Truth for Portfolio Content
+ * All personal details, education, training, skills, and project descriptions
+ * reflect verified user information. Update URLs or screenshots here as projects go live.
+ */
+
+export const PROFILE = {
+  name: "FAIZ K A",
+  shortName: "FAIZ",
+  handle: "faiz-ka",
+  role: "Full Stack Developer",
+  headlineLines: ["Full-Stack", "Web Developer", "Building for", "Real Clarity."],
+  positioning:
+    "Bachelor of Computer Applications graduate (2023–2026, University of Calicut) trained in Python Full Stack Development. Building structured React interfaces backed by dependable Django and SQLite architecture.",
+  availability: "OPEN TO JUNIOR FULL-STACK ROLES",
+  location: "Kozhikode, Kerala, India",
+  email: "faazfaiz32@gmail.com",
+  githubUrl: "https://github.com/faazfaiz32-creator",
+  githubHandle: "faazfaiz32-creator",
+  linkedinUrl: "https://www.linkedin.com/in/faiz-k-a-09098b435",
+  linkedinHandle: "faiz-k-a",
+  portrait: {
+    src: "/images/faiz-profile.png",
+    width: 820,
+    height: 900,
+    alt: "Portrait of Faiz K A, Full Stack Developer",
+  },
+};
+
+export const ABOUT = {
+  kicker: "01 // ABOUT",
+  headline: "Structured thinking from database schema to user interface.",
+  lead:
+    "I am Faiz K A, a BCA graduate (2023–2026) from Al Jamia Arts and Science College under the University of Calicut, with specialized training in Python Full Stack Development from Zoople Technologies.",
+  paragraphs: [
+    "My focus sits at the intersection of readable frontend interfaces and dependable server-side logic. I enjoy taking a problem from raw requirements—defining relational models in SQLite, writing clean views and routing in Django, and shaping responsive views in React—into software people can navigate effortlessly.",
+    "Rather than over-engineering, I prioritize fundamentals: semantic HTML, maintainable CSS layouts, predictable component state, and clear separation between presentation and business logic.",
+  ],
+  pillars: [
+    {
+      index: "01",
+      label: "INTERFACE ARCHITECTURE",
+      detail: "Responsive, semantic layouts and stateful UI flows built with React, JavaScript, CSS3, and Bootstrap.",
+    },
+    {
+      index: "02",
+      label: "SERVER & DATA FLOW",
+      detail: "Structured Django MVT applications, ORM modeling, and relational queries backed by SQLite.",
+    },
+    {
+      index: "03",
+      label: "ITERATIVE DELIVERY",
+      detail: "Grounded computer science fundamentals paired with hands-on full-stack training and deliberate debugging.",
+    },
+  ],
+};
+
+export const SKILLS = [
+  {
+    name: "HTML5",
+    category: "Frontend",
+    level: "Core",
+    application: "Semantic document structure, accessible landmarks, forms, and clean DOM hierarchy.",
+  },
+  {
+    name: "CSS3",
+    category: "Frontend",
+    level: "Core",
+    application: "Grid & Flexbox architecture, responsive fluid typography, custom properties, and motion.",
+  },
+  {
+    name: "JavaScript",
+    category: "Frontend",
+    level: "Core",
+    application: "ES6+ logic, DOM manipulation, asynchronous flows, and client-side interactivity.",
+  },
+  {
+    name: "React",
+    category: "Frontend",
+    level: "Core",
+    application: "Component composition, hooks-driven state management, and single-page routing.",
+  },
+  {
+    name: "Bootstrap",
+    category: "Frontend",
+    level: "Supporting",
+    application: "Rapid responsive grid prototyping and consistent UI utility patterns.",
+  },
+  {
+    name: "Python",
+    category: "Backend",
+    level: "Core",
+    application: "Object-oriented programming, backend scripting, data processing, and clean business logic.",
+  },
+  {
+    name: "Django",
+    category: "Backend",
+    level: "Core",
+    application: "MVT architecture, ORM models, URL routing, server templates, and form validation.",
+  },
+  {
+    name: "SQLite",
+    category: "Database",
+    level: "Core",
+    application: "Relational schema design, foreign-key relationships, migrations, and structured querying.",
+  },
+];
+
+export const PROJECTS = [
+  {
+    slug: "mini-travel-planner",
+    number: "01",
+    name: "Mini Travel Planner",
+    category: "FULL-STACK WEB APP",
+    status: "Featured Concept",
+    year: "Full-Stack Build",
+    summary:
+      "A centralized trip-planning web application designed to organize itineraries, destinations, and travel notes in one structured workspace.",
+    purpose:
+      "Replace fragmented notes and spreadsheets with a single web interface where travelers can organize trip details clearly.",
+    problem:
+      "Planning even short trips often scatters dates, destinations, and checklists across multiple apps, making itinerary review tedious.",
+    contribution:
+      "Designed the full-stack flow: Django backend models and routing paired with a responsive HTML/CSS/JavaScript frontend and SQLite persistence.",
+    stack: ["HTML5", "CSS3", "JavaScript", "Django", "SQLite"],
+    features: [
+      "Structured itinerary and trip detail organization in one view",
+      "Relational data modeling in SQLite via Django ORM",
+      "Responsive layout tailored for quick lookup across desktop and mobile",
+      "Clean separation of server-side routes and interactive UI controls",
+    ],
+    caseStudy: {
+      overview:
+        "Mini Travel Planner explores how a traditional Django MVT architecture and relational SQLite database can power a calm, clutter-free planning tool.",
+      process:
+        "Started by mapping the core trip entities (trips, stops, and schedule notes), designing the database relations first, and then layering responsive templates and client-side interactions.",
+      architecture:
+        "Django handles URL routing, view controllers, and ORM persistence to SQLite, while vanilla JavaScript enhances dynamic interactions without heavy frontend overhead.",
+      challenges: [
+        "Keeping trip creation and editing flows intuitive without overwhelming the user with dense forms.",
+        "Structuring database relations cleanly so itinerary items remain ordered and easy to update.",
+      ],
+      solutions: [
+        "Organized trip views around concise visual cards and clear status cues.",
+        "Used Django ORM foreign-key modeling with explicit ordering and validation.",
+      ],
+      outcome:
+        "Demonstrates end-to-end CRUD workflow design across Python, Django, SQLite, and vanilla frontend technologies.",
+    },
+    previewType: "travel",
+    liveUrl: "",
+    githubUrl: "",
+  },
+  {
+    slug: "study-tracker",
+    number: "02",
+    name: "Study Tracker",
+    category: "PRODUCTIVITY TOOL",
+    status: "Personal Build",
+    year: "Frontend Build",
+    summary:
+      "A focused React study companion for structuring learning goals, monitoring weekly consistency, and reinforcing daily study habits.",
+    purpose:
+      "Give learners a lightweight, distraction-free dashboard to turn broad study goals into trackable weekly sessions.",
+    problem:
+      "Self-directed learners often lose momentum when progress across multiple topics isn't visible in a clear, encouraging format.",
+    contribution:
+      "Built the component architecture, stateful progress indicators, and responsive CSS layout in React.",
+    stack: ["React", "JavaScript", "CSS3"],
+    features: [
+      "Goal and topic tracking organized around weekly consistency",
+      "Visual progress feedback designed for quick daily check-ins",
+      "Modular React components with clean state flow",
+      "Responsive layout adapting cleanly from laptop to mobile viewports",
+    ],
+    caseStudy: {
+      overview:
+        "Study Tracker was built as a focused React application to practice state-driven UI updates and clear data visualization without external chart bloat.",
+      process:
+        "Defined the minimal set of signals a student actually needs—current week focus, completion percentage, and daily cadence—and structured React state around those primitives.",
+      architecture:
+        "Componentized React UI separating summary indicators, weekly activity bars, and goal controls, styled with custom CSS variables.",
+      challenges: [
+        "Keeping progress feedback motivating and scannable without turning the screen into a noisy analytics dashboard.",
+      ],
+      solutions: [
+        "Paired a single primary consistency metric with a restrained 7-day cadence view and clear typography.",
+      ],
+      outcome:
+        "Strengthened practical command of React hooks, derived UI state, and responsive CSS layout design.",
+    },
+    previewType: "study",
+    liveUrl: "",
+    githubUrl: "",
+  },
+  {
+    slug: "frontend-experiments",
+    number: "03",
+    name: "Frontend Experiments",
+    category: "UI & FRONTEND",
+    status: "Ongoing Lab",
+    year: "UI Practice",
+    summary:
+      "A curated collection of responsive layouts, interactive components, and visual studies created to sharpen frontend engineering craft.",
+    purpose:
+      "Test layout patterns, typography scales, and reusable UI primitives outside the constraints of a single application.",
+    problem:
+      "Mastering CSS Grid, responsive breakpoints, and component composition requires isolated experimentation beyond standard tutorials.",
+    contribution:
+      "Authored custom responsive sections, Bootstrap grid explorations, and reusable React UI components.",
+    stack: ["HTML5", "CSS3", "Bootstrap", "React"],
+    features: [
+      "Responsive grid and editorial typography studies",
+      "Reusable navigation, card, and interactive state components",
+      "Comparison between custom CSS architecture and Bootstrap utilities",
+      "Cross-viewport testing for desktop, tablet, and mobile breakpoints",
+    ],
+    caseStudy: {
+      overview:
+        "Frontend Experiments serves as an engineering sandbox for refining visual hierarchy, responsive edge cases, and interactive component patterns.",
+      process:
+        "Selected real-world interface patterns—split hero headers, multi-column responsive grids, and interactive panels—and rebuilt them from scratch.",
+      architecture:
+        "Combines standalone HTML/CSS prototypes with modular React component exercises and Bootstrap layout comparisons.",
+      challenges: [
+        "Preventing layout shifts and horizontal overflow across narrow mobile viewports (320px–480px).",
+      ],
+      solutions: [
+        "Applied fluid CSS clamp() sizing, minmax() grid tracks, and strict box-sizing discipline.",
+      ],
+      outcome:
+        "Built a repeatable mental library of responsive CSS patterns and cleaner component structure applied across larger projects.",
+    },
+    previewType: "frontend",
+    liveUrl: "",
+    githubUrl: "",
+  },
+];
+
+export const EDUCATION_AND_TRAINING = [
+  {
+    id: "calicut-bca",
+    period: "2023 — 2026",
+    kind: "DEGREE",
+    title: "Bachelor of Computer Applications (BCA)",
+    institution: "University of Calicut",
+    subInstitution: "Al Jamia Arts and Science College",
+    location: "Kozhikode, Kerala, India",
+    summary:
+      "Undergraduate degree focused on computer applications, programming logic, web technologies, and relational database fundamentals.",
+    highlights: [
+      "Core computer science & application development coursework",
+      "Relational database modeling and SQL fundamentals",
+      "Web programming and software engineering principles",
+    ],
+  },
+  {
+    id: "zoople-python",
+    period: "FULL-STACK TRAINING",
+    kind: "CERTIFICATION COURSE",
+    title: "Python Full Stack Development",
+    institution: "Zoople Technologies",
+    subInstitution: "Practical Full-Stack Program",
+    location: "Kerala, India",
+    summary:
+      "Hands-on full-stack development program bridging backend Python/Django engineering with modern frontend interfaces.",
+    highlights: [
+      "Backend web architecture using Python & Django MVT",
+      "Database integration and schema workflows with SQLite",
+      "Frontend implementation with HTML5, CSS3, JavaScript, Bootstrap, and React",
+    ],
+  },
+];
+
+export const CONTACT_LINKS = [
+  {
+    label: "EMAIL",
+    value: "faazfaiz32@gmail.com",
+    href: "mailto:faazfaiz32@gmail.com",
+    external: false,
+    description: "Direct inbox for junior developer roles & collaborations",
+  },
+  {
+    label: "GITHUB",
+    value: "github.com/faazfaiz32-creator",
+    href: "https://github.com/faazfaiz32-creator",
+    external: true,
+    description: "Code repositories and ongoing practice",
+  },
+  {
+    label: "LINKEDIN",
+    value: "linkedin.com/in/faiz-k-a",
+    href: "https://www.linkedin.com/in/faiz-k-a-09098b435",
+    external: true,
+    description: "Professional profile and academic background",
+  },
+];
