@@ -1,7 +1,9 @@
 import React from "react";
-import { ABOUT } from "../data/portfolioData";
+import { usePortfolio } from "../context/PortfolioContext";
 
 export default function AboutSection() {
+  const { portfolio } = usePortfolio();
+  const ABOUT = portfolio.about;
   return (
     <section
       className="section-band section-band--ivory"

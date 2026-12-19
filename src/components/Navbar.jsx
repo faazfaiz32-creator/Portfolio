@@ -1,7 +1,7 @@
 import React from "react";
 import { Command, FileText, Menu, X } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { PROFILE } from "../data/portfolioData";
+import { usePortfolio } from "../context/PortfolioContext";
 
 const NAV_LINKS = [
   { id: "about", num: "01", label: "About" },
@@ -19,6 +19,8 @@ export default function Navbar({
 }) {
   const location = useLocation();
   const navigate = useNavigate();
+  const { portfolio } = usePortfolio();
+  const PROFILE = portfolio.profile;
 
   const handleSectionClick = (e, sectionId) => {
     e.preventDefault();

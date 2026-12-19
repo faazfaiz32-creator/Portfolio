@@ -1,9 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Copy, CornerDownLeft, FileText, Search, X } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { PROFILE, PROJECTS } from "../data/portfolioData";
+import { usePortfolio } from "../context/PortfolioContext";
 
 export default function CommandPalette({ open, onClose, onCopyEmail }) {
+  const { portfolio } = usePortfolio();
+  const PROFILE = portfolio.profile;
+  const PROJECTS = portfolio.projects || [];
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(0);
   const inputRef = useRef(null);
@@ -104,7 +107,7 @@ export default function CommandPalette({ open, onClose, onCopyEmail }) {
         },
       },
     ];
-  }, [location.pathname, navigate, onClose, onCopyEmail]);
+  }, [PROJECTS, PROFILE, location.pathname, navigate, onClose, onCopyEmail]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

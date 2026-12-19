@@ -1,9 +1,24 @@
 import React from "react";
-import { ArrowUpRight, Check, Code2, Copy, FileText, MapPin } from "lucide-react";
+import { ArrowUpRight, Check, Code2, Copy, Download, FileText, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
-import { PROFILE } from "../data/portfolioData";
+import { usePortfolio } from "../context/PortfolioContext";
 
 export default function Hero({ onCopyEmail, emailCopied }) {
+  const { portfolio } = usePortfolio();
+  const PROFILE = portfolio.profile;
+  const skills = portfolio.skills || [];
+  const coreNames = skills
+    .filter((s) => s.level === "Core")
+    .slice(0, 4)
+    .map((s) => s.name);
+  const stackLine =
+    coreNames.length > 0
+      ? (["React", "Python", "Django", "SQLite"].every((n) =>
+          skills.some((s) => s.name === n)
+        ) && skills.length <= 8
+          ? "React · Python · Django · SQLite"
+          : skills.slice(-4).map((s) => s.name).join(" · "))
+      : "React · Python · Django · SQLite";
   return (
     <section className="hero-band" id="home" data-section="home">
       <div className="container">
@@ -38,6 +53,11 @@ export default function Hero({ onCopyEmail, emailCopied }) {
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
 
+              <a className="btn btn--outline" href="/api/resume/pdf" download>
+                <Download size={15} aria-hidden="true" />
+                <span>Download CV</span>
+              </a>
+
               <Link className="btn btn--outline" to="/resume">
                 <FileText size={15} aria-hidden="true" />
                 <span>View Resume</span>
@@ -64,7 +84,7 @@ export default function Hero({ onCopyEmail, emailCopied }) {
               </span>
               <span className="hero-meta-item">
                 <Code2 size={14} aria-hidden="true" />
-                React · Python · Django · SQLite
+                {stackLine}
               </span>
             </div>
           </div>

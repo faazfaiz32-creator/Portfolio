@@ -1,9 +1,12 @@
 import React from "react";
-import { ArrowUpRight, Check, Copy, FileText, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Download, FileText, Mail } from "lucide-react";
 import { Link } from "react-router-dom";
-import { CONTACT_LINKS, PROFILE } from "../data/portfolioData";
+import { usePortfolio } from "../context/PortfolioContext";
 
 export default function ContactSection({ onCopyEmail, emailCopied }) {
+  const { portfolio } = usePortfolio();
+  const PROFILE = portfolio.profile;
+  const CONTACT_LINKS = portfolio.socialLinks || [];
   return (
     <section
       className="section-band section-band--ivory"
@@ -66,13 +69,18 @@ export default function ContactSection({ onCopyEmail, emailCopied }) {
                 <FileText size={15} aria-hidden="true" />
                 <span>Resume / CV</span>
               </Link>
+
+              <a className="btn btn--ivory-outline" href="/api/resume/pdf" download>
+                <Download size={15} aria-hidden="true" />
+                <span>Download CV</span>
+              </a>
             </div>
           </div>
 
           <div className="contact-links-list reveal-fade">
             {CONTACT_LINKS.map((item) => (
               <a
-                key={item.label}
+                key={item.id || item.label}
                 href={item.href}
                 target={item.external ? "_blank" : undefined}
                 rel={item.external ? "noreferrer" : undefined}

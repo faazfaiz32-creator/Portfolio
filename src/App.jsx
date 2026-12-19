@@ -1,7 +1,7 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Check } from "lucide-react";
-import { Route, Routes } from "react-router-dom";
-import { PROFILE } from "./data/portfolioData";
+import { Route, Routes, useLocation } from "react-router-dom";
+import { PortfolioProvider, usePortfolio } from "./context/PortfolioContext";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import CommandPalette from "./components/CommandPalette";
@@ -10,7 +10,14 @@ import CaseStudyPage from "./pages/CaseStudyPage";
 import ResumePage from "./pages/ResumePage";
 import NotFoundPage from "./pages/NotFoundPage";
 
-export default function App() {
+const AdminPage = React.lazy(() => import("./pages/AdminPage"));
+
+function AppShell() {
+  const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith("/admin");
+  const { portfolio } = usePortfolio();
+  const profile = portfolio.profile;
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -18,16 +25,18 @@ export default function App() {
   const progressFillRef = useRef(null);
 
   const handleCopyEmail = useCallback(async () => {
+    const email = profile.email || "faazfaiz32@gmail.com";
     try {
-      await navigator.clipboard.writeText(PROFILE.email);
+      await navigator.clipboard.writeText(email);
       setEmailCopied(true);
       setTimeout(() => setEmailCopied(false), 2400);
     } catch {
-      window.location.href = `mailto:${PROFILE.email}`;
+      window.location.href = `mailto:${email}`;
     }
-  }, []);
+  }, [profile.email]);
 
   useEffect(() => {
+    if (isAdminRoute) return undefined;
     const onKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -36,9 +45,10 @@ export default function App() {
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  }, [isAdminRoute]);
 
   useEffect(() => {
+    if (isAdminRoute) return undefined;
     let rafId = null;
 
     const updateProgress = () => {
@@ -66,7 +76,23 @@ export default function App() {
       window.removeEventListener("resize", onScroll);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [isAdminRoute]);
+
+  if (isAdminRoute) {
+    return (
+      <Suspense
+        fallback={
+          <div style={{ padding: "3rem", textAlign: "center", fontFamily: "var(--font-mono)" }}>
+            LOADING STUDIO...
+          </div>
+        }
+      >
+        <Routes>
+          <Route path="/admin/*" element={<AdminPage />} />
+        </Routes>
+      </Suspense>
+    );
+  }
 
   return (
     <div className="app-shell">
@@ -111,7 +137,7 @@ export default function App() {
         aria-live="polite"
       >
         <Check size={14} aria-hidden="true" />
-        <span>COPIED {PROFILE.email}</span>
+        <span>COPIED {profile.email}</span>
       </div>
 
       <CommandPalette
@@ -120,5 +146,13 @@ export default function App() {
         onCopyEmail={handleCopyEmail}
       />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <PortfolioProvider>
+      <AppShell />
+    </PortfolioProvider>
   );
 }

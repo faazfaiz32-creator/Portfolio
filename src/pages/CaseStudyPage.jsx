@@ -1,24 +1,45 @@
 import React, { useEffect } from "react";
 import { ArrowLeft, ArrowRight, ExternalLink, Github } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
-import { PROJECTS } from "../data/portfolioData";
+import { usePortfolio } from "../context/PortfolioContext";
 import ProjectPreview from "../components/ProjectPreview";
 import NotFoundPage from "./NotFoundPage";
 
 export default function CaseStudyPage() {
   const { slug } = useParams();
-  const projectIndex = PROJECTS.findIndex((p) => p.slug === slug);
+  const { portfolio, loading } = usePortfolio();
+  const projects = portfolio.projects || [];
+  const projectIndex = projects.findIndex((p) => p.slug === slug);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
   }, [slug]);
 
   if (projectIndex === -1) {
+    if (loading) {
+      return (
+        <section className="section-band">
+          <div className="container">
+            <p className="hero-positioning">Loading case study...</p>
+          </div>
+        </section>
+      );
+    }
     return <NotFoundPage />;
   }
 
-  const project = PROJECTS[projectIndex];
-  const nextProject = PROJECTS[(projectIndex + 1) % PROJECTS.length];
+  const project = projects[projectIndex];
+  const nextProject = projects[(projectIndex + 1) % projects.length];
+  const cs = project.caseStudy || {};
+  const hasBreakdown =
+    cs.overview ||
+    project.problem ||
+    cs.process ||
+    cs.architecture ||
+    project.contribution ||
+    (Array.isArray(cs.challenges) && cs.challenges.length > 0) ||
+    (Array.isArray(cs.solutions) && cs.solutions.length > 0) ||
+    cs.outcome;
 
   return (
     <article>
@@ -75,6 +96,10 @@ export default function CaseStudyPage() {
             <ProjectPreview
               type={project.previewType}
               projectName={project.name}
+              imageUrl={project.imageUrl}
+              category={project.category}
+              stack={project.stack}
+              summary={project.summary}
             />
           </div>
 
@@ -93,7 +118,7 @@ export default function CaseStudyPage() {
             </div>
             <div className="case-meta-cell">
               <small>PRIMARY STACK</small>
-              <strong>{project.stack.join(" · ")}</strong>
+              <strong>{(project.stack || []).join(" · ")}</strong>
             </div>
           </div>
         </div>
@@ -101,106 +126,125 @@ export default function CaseStudyPage() {
 
       <section className="section-band section-band--elevated">
         <div className="container">
-          <div className="case-body-grid">
-            <div>
-              <h2 className="section-title" style={{ fontSize: "clamp(1.5rem, 2.5vw, 2rem)" }}>
-                Engineering Breakdown
-              </h2>
-              <p className="stack-sub">
-                Purpose, technical structure, challenges addressed, and key
-                capabilities implemented.
-              </p>
+          {hasBreakdown && (
+            <div className="case-body-grid">
+              <div>
+                <h2 className="section-title" style={{ fontSize: "clamp(1.5rem, 2.5vw, 2rem)" }}>
+                  Engineering Breakdown
+                </h2>
+                <p className="stack-sub">
+                  Purpose, technical structure, challenges addressed, and key
+                  capabilities implemented.
+                </p>
 
-              <div style={{ marginTop: "2rem" }}>
+                {Array.isArray(project.features) && project.features.length > 0 && (
+                  <div style={{ marginTop: "2rem" }}>
+                    <small
+                      style={{
+                        display: "block",
+                        fontFamily: "var(--font-mono)",
+                        fontSize: "var(--text-xs)",
+                        color: "var(--accent)",
+                        marginBottom: "0.75rem",
+                      }}
+                    >
+                      KEY FEATURES
+                    </small>
+                    <ul className="edu-highlights" style={{ paddingLeft: "1.1rem" }}>
+                      {project.features.map((feat) => (
+                        <li key={feat}>{feat}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+
+              <div>
+                {(cs.overview || project.problem) && (
+                  <div className="case-section-block">
+                    <h2>01. Overview &amp; Problem</h2>
+                    {cs.overview && <p>{cs.overview}</p>}
+                    {project.problem && <p>{project.problem}</p>}
+                  </div>
+                )}
+
+                {cs.process && (
+                  <div className="case-section-block">
+                    <h2>02. Design &amp; Build Process</h2>
+                    <p>{cs.process}</p>
+                  </div>
+                )}
+
+                {(cs.architecture || project.contribution) && (
+                  <div className="case-section-block">
+                    <h2>03. Technical Architecture</h2>
+                    {cs.architecture && <p>{cs.architecture}</p>}
+                    {project.contribution && (
+                      <p>
+                        <strong>My Contribution:</strong> {project.contribution}
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                {((Array.isArray(cs.challenges) && cs.challenges.length > 0) ||
+                  (Array.isArray(cs.solutions) && cs.solutions.length > 0)) && (
+                  <div className="case-section-block">
+                    <h2>04. Challenges &amp; Solutions</h2>
+                    <ul className="edu-highlights">
+                      {(cs.challenges || []).map((item) => (
+                        <li key={item}>
+                          <strong>Challenge:</strong> {item}
+                        </li>
+                      ))}
+                      {(cs.solutions || []).map((item) => (
+                        <li key={item}>
+                          <strong>Solution:</strong> {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {cs.outcome && (
+                  <div className="case-section-block">
+                    <h2>05. Result &amp; Takeaways</h2>
+                    <p>{cs.outcome}</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {projects.length > 1 && (
+            <div className="case-next-band">
+              <div>
                 <small
                   style={{
-                    display: "block",
                     fontFamily: "var(--font-mono)",
                     fontSize: "var(--text-xs)",
-                    color: "var(--accent)",
-                    marginBottom: "0.75rem",
+                    color: "var(--text-muted)",
                   }}
                 >
-                  KEY FEATURES
+                  NEXT CASE STUDY
                 </small>
-                <ul className="edu-highlights" style={{ paddingLeft: "1.1rem" }}>
-                  {project.features.map((feat) => (
-                    <li key={feat}>{feat}</li>
-                  ))}
-                </ul>
+                <h3
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    fontSize: "1.5rem",
+                    margin: "0.35rem 0 0",
+                  }}
+                >
+                  {nextProject.number} // {nextProject.name}
+                </h3>
               </div>
+
+              <Link to={`/work/${nextProject.slug}`} className="btn btn--primary">
+                <span>Explore {nextProject.name}</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
             </div>
-
-            <div>
-              <div className="case-section-block">
-                <h2>01. Overview &amp; Problem</h2>
-                <p>{project.caseStudy.overview}</p>
-                <p>{project.problem}</p>
-              </div>
-
-              <div className="case-section-block">
-                <h2>02. Design &amp; Build Process</h2>
-                <p>{project.caseStudy.process}</p>
-              </div>
-
-              <div className="case-section-block">
-                <h2>03. Technical Architecture</h2>
-                <p>{project.caseStudy.architecture}</p>
-                <p>
-                  <strong>My Contribution:</strong> {project.contribution}
-                </p>
-              </div>
-
-              <div className="case-section-block">
-                <h2>04. Challenges &amp; Solutions</h2>
-                <ul className="edu-highlights">
-                  {project.caseStudy.challenges.map((item) => (
-                    <li key={item}>
-                      <strong>Challenge:</strong> {item}
-                    </li>
-                  ))}
-                  {project.caseStudy.solutions.map((item) => (
-                    <li key={item}>
-                      <strong>Solution:</strong> {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="case-section-block">
-                <h2>05. Result &amp; Takeaways</h2>
-                <p>{project.caseStudy.outcome}</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="case-next-band">
-            <div>
-              <small
-                style={{
-                  fontFamily: "var(--font-mono)",
-                  fontSize: "var(--text-xs)",
-                  color: "var(--text-muted)",
-                }}
-              >
-                NEXT CASE STUDY
-              </small>
-              <h3
-                style={{
-                  fontFamily: "var(--font-display)",
-                  fontSize: "1.5rem",
-                  margin: "0.35rem 0 0",
-                }}
-              >
-                {nextProject.number} // {nextProject.name}
-              </h3>
-            </div>
-
-            <Link to={`/work/${nextProject.slug}`} className="btn btn--primary">
-              <span>Explore {nextProject.name}</span>
-              <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-          </div>
+          )}
         </div>
       </section>
     </article>

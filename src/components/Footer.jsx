@@ -1,8 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { PROFILE } from "../data/portfolioData";
+import { usePortfolio } from "../context/PortfolioContext";
 
 export default function Footer() {
+  const { portfolio } = usePortfolio();
+  const PROFILE = portfolio.profile;
   return (
     <footer className="site-footer">
       <div className="container footer-inner">

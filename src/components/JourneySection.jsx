@@ -1,8 +1,13 @@
 import React from "react";
-import { Award, GraduationCap, MapPin } from "lucide-react";
-import { EDUCATION_AND_TRAINING } from "../data/portfolioData";
+import { Award, Briefcase, ExternalLink, GraduationCap, MapPin } from "lucide-react";
+import { usePortfolio } from "../context/PortfolioContext";
 
 export default function JourneySection() {
+  const { portfolio } = usePortfolio();
+  const education = portfolio.education || [];
+  const experience = portfolio.experience || [];
+  const certifications = portfolio.certifications || [];
+
   return (
     <section
       className="section-band section-band--elevated"
@@ -25,7 +30,44 @@ export default function JourneySection() {
           </div>
 
           <div className="journey-cards">
-            {EDUCATION_AND_TRAINING.map((item) => (
+            {experience.map((exp) => (
+              <article className="edu-card reveal-fade" key={exp.id}>
+                <div className="edu-card-top">
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem" }}>
+                    <Briefcase size={15} aria-hidden="true" />
+                    {exp.employmentType || "EXPERIENCE"}
+                  </span>
+                  <span>{exp.period}</span>
+                </div>
+
+                <h3>{exp.role}</h3>
+                <p className="edu-institution">{exp.company}</p>
+                {exp.location && (
+                  <p className="edu-sub">
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>
+                      <MapPin size={12} aria-hidden="true" />
+                      {exp.location}
+                    </span>
+                  </p>
+                )}
+
+                {exp.summary && (
+                  <p style={{ color: "var(--text-secondary)", margin: 0 }}>
+                    {exp.summary}
+                  </p>
+                )}
+
+                {Array.isArray(exp.highlights) && exp.highlights.length > 0 && (
+                  <ul className="edu-highlights">
+                    {exp.highlights.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            ))}
+
+            {education.map((item) => (
               <article className="edu-card reveal-fade" key={item.id}>
                 <div className="edu-card-top">
                   <span style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem" }}>
@@ -42,22 +84,68 @@ export default function JourneySection() {
                 <h3>{item.title}</h3>
                 <p className="edu-institution">{item.institution}</p>
                 <p className="edu-sub">
-                  {item.subInstitution} ·{" "}
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>
-                    <MapPin size={12} aria-hidden="true" />
-                    {item.location}
+                  {item.subInstitution}
+                  {item.subInstitution && item.location ? " · " : ""}
+                  {item.location && (
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>
+                      <MapPin size={12} aria-hidden="true" />
+                      {item.location}
+                    </span>
+                  )}
+                </p>
+
+                {item.summary && (
+                  <p style={{ color: "var(--text-secondary)", margin: 0 }}>
+                    {item.summary}
+                  </p>
+                )}
+
+                {Array.isArray(item.highlights) && item.highlights.length > 0 && (
+                  <ul className="edu-highlights">
+                    {item.highlights.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            ))}
+
+            {certifications.map((cert) => (
+              <article className="edu-card reveal-fade" key={cert.id}>
+                <div className="edu-card-top">
+                  <span style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem" }}>
+                    <Award size={15} aria-hidden="true" />
+                    CERTIFICATION
                   </span>
-                </p>
+                  <span>{cert.issueDate}</span>
+                </div>
 
-                <p style={{ color: "var(--text-secondary)", margin: 0 }}>
-                  {item.summary}
-                </p>
+                <h3>{cert.title}</h3>
+                <p className="edu-institution">{cert.issuer}</p>
+                {cert.credentialId && (
+                  <p className="edu-sub">Credential ID: {cert.credentialId}</p>
+                )}
 
-                <ul className="edu-highlights">
-                  {item.highlights.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
-                  ))}
-                </ul>
+                {cert.summary && (
+                  <p style={{ color: "var(--text-secondary)", margin: 0 }}>
+                    {cert.summary}
+                  </p>
+                )}
+
+                {cert.credentialUrl && (
+                  <div style={{ marginTop: "0.85rem" }}>
+                    <a
+                      href={cert.credentialUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="back-crumb"
+                      style={{ marginBottom: 0, color: "var(--accent)" }}
+                    >
+                      <span>VERIFY CREDENTIAL</span>
+                      <ExternalLink size={13} aria-hidden="true" />
+                    </a>
+                  </div>
+                )}
               </article>
             ))}
           </div>

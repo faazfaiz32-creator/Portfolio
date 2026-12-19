@@ -1,6 +1,15 @@
 import React from "react";
 
-export default function ProjectPreview({ type, projectName }) {
+export default function ProjectPreview({
+  type,
+  projectName,
+  imageUrl,
+  category,
+  stack = [],
+  summary,
+}) {
+  const hasUploadedImage = Boolean(imageUrl);
+
   return (
     <div
       className="preview-stage"
@@ -13,13 +22,30 @@ export default function ProjectPreview({ type, projectName }) {
           <span />
         </div>
         <span>
-          {type === "travel" && "DJANGO MVT // ITINERARY VIEW"}
-          {type === "study" && "REACT STATE // WEEKLY CADENCE"}
-          {type === "frontend" && "RESPONSIVE UI // COMPONENT LAB"}
+          {hasUploadedImage && `${category || "PROJECT"} // LIVE PREVIEW`}
+          {!hasUploadedImage && type === "travel" && "DJANGO MVT // ITINERARY VIEW"}
+          {!hasUploadedImage && type === "study" && "REACT STATE // WEEKLY CADENCE"}
+          {!hasUploadedImage && type === "frontend" && "RESPONSIVE UI // COMPONENT LAB"}
+          {!hasUploadedImage &&
+            type !== "travel" &&
+            type !== "study" &&
+            type !== "frontend" &&
+            `${category || "BUILD"} // ARCHITECTURE`}
         </span>
       </div>
 
-      {type === "travel" && (
+      {hasUploadedImage && (
+        <div className="preview-canvas preview-image-wrap">
+          <img
+            src={imageUrl}
+            alt={`${projectName} preview`}
+            className="preview-uploaded-img"
+            loading="lazy"
+          />
+        </div>
+      )}
+
+      {!hasUploadedImage && type === "travel" && (
         <div className="preview-canvas preview-travel">
           <div className="travel-itinerary">
             <div className="travel-stop">
@@ -43,7 +69,7 @@ export default function ProjectPreview({ type, projectName }) {
         </div>
       )}
 
-      {type === "study" && (
+      {!hasUploadedImage && type === "study" && (
         <div className="preview-canvas preview-study">
           <div className="study-metrics-row">
             <div className="study-metric-box study-metric-box--accent">
@@ -81,7 +107,7 @@ export default function ProjectPreview({ type, projectName }) {
         </div>
       )}
 
-      {type === "frontend" && (
+      {!hasUploadedImage && type === "frontend" && (
         <div className="preview-canvas preview-frontend">
           <div className="fe-tokens-panel">
             <span>DESIGN TOKENS</span>
@@ -103,6 +129,50 @@ export default function ProjectPreview({ type, projectName }) {
           </div>
         </div>
       )}
+
+      {!hasUploadedImage &&
+        type !== "travel" &&
+        type !== "study" &&
+        type !== "frontend" && (
+          <div className="preview-canvas preview-frontend">
+            <div className="fe-tokens-panel">
+              <span>STACK BLUEPRINT</span>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem" }}>
+                {(stack.length ? stack.slice(0, 6) : ["Full Stack"]).map((t) => (
+                  <span
+                    key={t}
+                    style={{
+                      padding: "0.2rem 0.45rem",
+                      border: "1px solid var(--border-dark-strong)",
+                      color: "var(--text-secondary)",
+                    }}
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <span>PRODUCTION READY</span>
+            </div>
+            <div className="fe-component-panel">
+              <small style={{ fontFamily: "var(--font-mono)", color: "var(--accent)" }}>
+                {category || "APPLICATION"}
+              </small>
+              <strong>{projectName}</strong>
+              <span
+                style={{
+                  fontSize: "0.8125rem",
+                  color: "var(--text-muted)",
+                  display: "-webkit-box",
+                  WebkitLineClamp: 3,
+                  WebkitBoxOrient: "vertical",
+                  overflow: "hidden",
+                }}
+              >
+                {summary || "Structured engineering build."}
+              </span>
+            </div>
+          </div>
+        )}
     </div>
   );
 }

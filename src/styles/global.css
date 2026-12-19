@@ -1693,3 +1693,84 @@ button {
     background: #ffffff;
   }
 }
+
+/* Dynamic Extensions: Skill Icon Alignment, Uploaded Project Preview, ATS Resume Sheet */
+.skill-name-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.preview-image-wrap {
+  padding-top: 0.85rem;
+  display: flex;
+  align-items: stretch;
+}
+
+.preview-uploaded-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+  border: 1px solid var(--border-dark);
+}
+
+.resume-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.resume-sheet--ats {
+  background: #ffffff;
+  color: #111114;
+  border: 1px solid rgba(17, 17, 20, 0.12);
+}
+
+.resume-role-line {
+  margin: 0;
+  font-weight: 600;
+  color: #3e5c00;
+}
+
+.resume-location-line {
+  margin: 0.25rem 0 0;
+  color: #59554e;
+  font-size: 0.9375rem;
+}
+
+.resume-summary-text,
+.resume-skill-line {
+  margin: 0 0 0.35rem;
+  color: #2d2c29;
+  font-size: 0.95rem;
+}
+
+.resume-item-meta {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: #59554e;
+}
+
+.resume-item-sub {
+  margin: 0.2rem 0 0.35rem;
+  color: #59554e;
+  font-size: 0.875rem;
+}
+
+.resume-item-desc {
+  margin: 0.25rem 0 0.35rem;
+  color: #2d2c29;
+}
+
+.resume-item-links {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #3e5c00;
+}
+
+.resume-list {
+  margin: 0.25rem 0 0;
+  padding-left: 1.15rem;
+}

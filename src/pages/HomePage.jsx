@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLocation } from "react-router-dom";
-import { SKILLS } from "../data/portfolioData";
+import { usePortfolio } from "../context/PortfolioContext";
 import Hero from "../components/Hero";
 import AboutSection from "../components/AboutSection";
 import SkillsSection from "../components/SkillsSection";
@@ -19,11 +19,16 @@ export default function HomePage({
 }) {
   const rootRef = useRef(null);
   const location = useLocation();
+  const { portfolio, refreshPortfolio } = usePortfolio();
 
   const tickerItems = useMemo(
-    () => SKILLS.map((skill) => skill.name.toUpperCase()),
-    []
+    () => (portfolio.skills || []).map((skill) => skill.name.toUpperCase()),
+    [portfolio.skills]
   );
+
+  useEffect(() => {
+    refreshPortfolio();
+  }, [refreshPortfolio]);
 
   useEffect(() => {
     if (location.hash) {
@@ -88,20 +93,6 @@ export default function HomePage({
             },
             0.22
           );
-
-        gsap.utils.toArray(".reveal-fade").forEach((el) => {
-          gsap.from(el, {
-            y: 22,
-            opacity: 0,
-            duration: 0.7,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 88%",
-              once: true,
-            },
-          });
-        });
       });
 
       mm.add(
@@ -140,6 +131,45 @@ export default function HomePage({
 
     return () => ctx.revert();
   }, []);
+
+  // Animate newly loaded/published .reveal-fade elements and refresh ScrollTrigger cleanly
+  useLayoutEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined;
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray(".reveal-fade").forEach((el) => {
+        if (el.dataset.gsapReveal === "1") return;
+        el.dataset.gsapReveal = "1";
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.95) {
+          return;
+        }
+        gsap.from(el, {
+          y: 22,
+          opacity: 0,
+          duration: 0.7,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 90%",
+            once: true,
+          },
+        });
+      });
+      ScrollTrigger.refresh();
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, [
+    portfolio.skills.length,
+    portfolio.projects.length,
+    portfolio.education.length,
+    portfolio.experience.length,
+    portfolio.certifications.length,
+  ]);
 
   return (
     <div ref={rootRef}>
